@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>Andrew Yen · 顏士傑 — Personal Site</title>
+<meta name="description" content="顏士傑 Andrew Yen — PM × Agent System Designer. PM Pre-Sales 跨域翻譯者，把企業混亂的需求收斂成可運作的 AI 系統。">
+<meta name="author" content="顏士傑 Andrew Yen">
+<meta property="og:title" content="Andrew Yen · 顏士傑 — Personal Site">
+<meta property="og:description" content="PM × Agent System Designer · 把企業混亂的需求收斂成可運作的 AI 系統">
+<meta property="og:type" content="website">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    background: #0d0d0d;
+    color: #f5f5f5;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Helvetica Neue", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ============== STICKY NAV ============== */
+  header.deck-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #2a2a2a;
+    padding: 12px 20px;
+  }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1700px;
+    margin: 0 auto;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .nav-title {
+    font-size: 14px;
+    color: #888;
+    letter-spacing: 0.04em;
+  }
+  .nav-title strong { color: #FF8C42; font-weight: 600; }
+  .slide-tabs {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .slide-tabs button {
+    background: #1a1a1a;
+    color: #aaa;
+    border: 1px solid #2a2a2a;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .slide-tabs button:hover { border-color: #FF8C42; color: #f5f5f5; }
+  .slide-tabs button.active {
+    background: #FF8C42;
+    color: #0d0d0d;
+    border-color: #FF8C42;
+    font-weight: 600;
+  }
+  .slide-tabs .tab-num {
+    display: inline-block;
+    width: 18px;
+    text-align: center;
+    margin-right: 6px;
+    opacity: 0.7;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .slide-tabs button.active .tab-num { opacity: 1; }
+  .nav-actions {
+    display: flex;
+    gap: 8px;
+    font-size: 12px;
+    color: #666;
+  }
+  .nav-actions kbd {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    color: #999;
+  }
+
+  /* ============== MAIN AREA ============== */
+  main {
+    padding: 24px 16px 48px;
+    max-width: 1700px;
+    margin: 0 auto;
+  }
+  .slide-section {
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .slide-section.active { display: flex; }
+
+  .slide-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.7), 0 0 0 1px #2a2a2a;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .slide-frame svg { width: 100%; height: 100%; display: block; }
+
+  /* ============== CONTROLS ============== */
+  .slide-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .slide-controls .label {
+    font-size: 12px;
+    color: #666;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-right: 8px;
+  }
+  .slide-controls button {
+    background: #1a1a1a;
+    color: #f5f5f5;
+    border: 1px solid #333;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .slide-controls button:hover {
+    background: #FF8C42;
+    color: #0d0d0d;
+    border-color: #FF8C42;
+  }
+  .slide-controls button.primary {
+    border-color: #FF8C42;
+    color: #FF8C42;
+  }
+
+  /* ============== CONTACT CARDS (Slide 6) ============== */
+  .contact-card { cursor: pointer; }
+  .contact-card rect {
+    transition: stroke 0.18s ease, fill 0.18s ease;
+  }
+  .contact-card:hover rect {
+    stroke: #FF8C42;
+    fill: #2a2018;
+  }
+
+  /* ============== FOOTER NOTES ============== */
+  footer.deck-foot {
+    max-width: 1700px;
+    margin: 24px auto 60px;
+    padding: 20px 24px;
+    background: #131313;
+    border: 1px solid #242424;
+    border-radius: 6px;
+    color: #888;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  footer.deck-foot strong { color: #FF8C42; font-weight: 600; }
+  footer.deck-foot ul { margin: 8px 0 8px 22px; }
+  footer.deck-foot code {
+    background: #0d0d0d;
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #FF8C42;
+    font-size: 12px;
+  }
+
+  /* ============== PRESENTATION MODE (fullscreen) ============== */
+  .slide-frame.fs {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    aspect-ratio: auto;
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    background: #1A1A1A;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slide-frame.fs svg {
+    max-width: 100vw;
+    max-height: 100vh;
+    width: auto;
+    height: auto;
+  }
+</style>
+</head>
+<body>
+
+<header class="deck-nav">
+  <div class="nav-row">
+    <div class="nav-title">
+      Andrew Yen · <strong>顏士傑</strong> · PM × Agent System Designer
+    </div>
+    <div class="slide-tabs" id="tabs">
+      <button data-go="1" class="active"><span class="tab-num">1</span>Hook</button>
+      <button data-go="2"><span class="tab-num">2</span>Insight</button>
+      <button data-go="3"><span class="tab-num">3</span>Evidence</button>
+      <button data-go="4"><span class="tab-num">4</span>Architecture</button>
+      <button data-go="5"><span class="tab-num">5</span>Connection</button>
+      <button data-go="6"><span class="tab-num">6</span>Contact</button>
+    </div>
+    <div class="nav-actions">
+      <span><kbd>←</kbd> <kbd>→</kbd> 切換 · <kbd>1</kbd>–<kbd>6</kbd> 跳張 · <kbd>F</kbd> 全螢幕</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ====================================================================
+     SLIDE 1 — HOOK
+     ==================================================================== -->
+<section id="slide-1" class="slide-section active">
+  <div class="slide-frame" data-slide="1">
+    <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"
+         font-family='-apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif'>
+
+      <rect width="1920" height="1080" fill="#1A1A1A"/>
+
+      <!-- LEFT HALF: Identity -->
+      <g id="identity">
+        <text x="160" y="380" font-size="120" font-weight="700" fill="#F5F5F5">顏士傑</text>
+        <text x="160" y="465" font-size="48" font-weight="400" fill="#999999"
+              font-family='ui-monospace, "SF Mono", Menlo, monospace'
+              letter-spacing="0.04em">Andrew Yen</text>
+
+        <line x1="160" y1="510" x2="430" y2="510" stroke="#FF8C42" stroke-width="3"/>
+
+        <text x="160" y="600" font-size="32" font-weight="500" fill="#bbbbbb"
+              letter-spacing="0.02em">PM ｜ Pre-Sales × 跨域翻譯者</text>
+
+        <text x="160" y="700" font-size="44" font-weight="700" fill="#FF8C42">
+          把企業混亂的需求
+        </text>
+        <text x="160" y="758" font-size="44" font-weight="700" fill="#FF8C42">
+          收斂成可運作的 AI 系統
+        </text>
+
+        <text x="160" y="900" font-size="20" fill="#777777" letter-spacing="0.04em">
+          4 段非典型路徑　·　31 歲　·　目前正在尋找下一個賽道
+        </text>
+      </g>
+
+      <!-- vertical separator subtle -->
+      <line x1="1080" y1="200" x2="1080" y2="900" stroke="#222222" stroke-width="1"/>
+
+      <!-- RIGHT HALF: 混亂 → 系統 motif -->
+      <g id="motif">
+        <text x="1140" y="240" font-size="22" font-style="italic" fill="#666666">
+          從混亂到系統
+        </text>
+
+        <!-- Chaos cluster (left of right half) -->
+        <g id="chaos" opacity="0.55">
+          <g transform="translate(1130 320) rotate(-9)">
+            <rect width="170" height="44" rx="4" fill="#1f1f1f" stroke="#333"/>
+            <text x="85" y="28" text-anchor="middle" font-size="16" fill="#888">Slack 訊息</text>
+          </g>
+          <g transform="translate(1300 360) rotate(6)">
+            <rect width="160" height="44" rx="4" fill="#1f1f1f" stroke="#333"/>
+            <text x="80" y="28" text-anchor="middle" font-size="16" fill="#888">客戶 email</text>
+          </g>
+          <g transform="translate(1160 415) rotate(-4)">
+            <rect width="150" height="44" rx="4" fill="#1f1f1f" stroke="#333"/>
+            <text x="75" y="28" text-anchor="middle" font-size="16" fill="#888">Excel 報表</text>
+          </g>
+          <g transform="translate(1320 470) rotate(8)">
+            <rect width="180" height="44" rx="4" fill="#1f1f1f" stroke="#333"/>
+            <text x="90" y="28" text-anchor="middle" font-size="16" fill="#888">會議逐字稿</text>
+          </g>
+          <g transform="translate(1140 515) rotate(-3)">
+            <rect width="150" height="44" rx="4" fill="#1f1f1f" stroke="#333"/>
+            <text x="75" y="28" text-anchor="middle" font-size="16" fill="#888">PRD draft</text>
+          </g>
+          <g transform="translate(1300 575) rotate(11)">
+            <rect width="130" height="44" rx="4" fill="#1f1f1f" stroke="#333"/>
+            <text x="65" y="28" text-anchor="middle" font-size="16" fill="#888">需求單</text>
+          </g>
+          <g transform="translate(1180 625) rotate(-7)">
+            <rect width="150" height="44" rx="4" fill="#1f1f1f" stroke="#333"/>
+            <text x="75" y="28" text-anchor="middle" font-size="16" fill="#888">Jira ticket</text>
+          </g>
+          <g transform="translate(1320 680) rotate(3)">
+            <rect width="160" height="44" rx="4" fill="#1f1f1f" stroke="#333"/>
+            <text x="80" y="28" text-anchor="middle" font-size="16" fill="#888">調研資料</text>
+          </g>
+        </g>
+
+        <!-- Center arrow -->
+        <g id="arrow" transform="translate(1505 510)">
+          <path d="M 0 30 L 80 30" stroke="#FF8C42" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M 65 18 L 80 30 L 65 42" stroke="#FF8C42" stroke-width="4" fill="none"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- System cluster (right of right half) -->
+        <g id="system">
+          <!-- Main box -->
+          <rect x="1620" y="380" width="220" height="70" rx="8"
+                fill="#242424" stroke="#FF8C42" stroke-width="2.5"/>
+          <text x="1730" y="412" text-anchor="middle" font-size="20" font-weight="700" fill="#F5F5F5">
+            PM Agent OS
+          </text>
+          <text x="1730" y="438" text-anchor="middle" font-size="13" fill="#999"
+                font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+            orchestrator
+          </text>
+
+          <!-- Connecting lines -->
+          <line x1="1730" y1="450" x2="1730" y2="490" stroke="#FF8C42" stroke-width="2" opacity="0.5"/>
+
+          <!-- Sub layer 1 -->
+          <rect x="1620" y="490" width="220" height="44" rx="6"
+                fill="#1f1f1f" stroke="#3a3a3a"/>
+          <text x="1635" y="518" font-size="16" fill="#bbb">Domain</text>
+          <text x="1820" y="518" text-anchor="end" font-size="18" font-weight="700" fill="#FF8C42">
+            × 6
+          </text>
+
+          <!-- Sub layer 2 -->
+          <rect x="1620" y="544" width="220" height="44" rx="6"
+                fill="#1f1f1f" stroke="#3a3a3a"/>
+          <text x="1635" y="572" font-size="16" fill="#bbb">Skill</text>
+          <text x="1820" y="572" text-anchor="end" font-size="18" font-weight="700" fill="#FF8C42">
+            × 23+
+          </text>
+
+          <!-- Sub layer 3 -->
+          <rect x="1620" y="598" width="220" height="44" rx="6"
+                fill="#1f1f1f" stroke="#3a3a3a"/>
+          <text x="1635" y="626" font-size="16" fill="#bbb">KB nodes</text>
+          <text x="1820" y="626" text-anchor="end" font-size="18" font-weight="700" fill="#FF8C42">
+            × 248
+          </text>
+        </g>
+      </g>
+
+      <!-- Page number -->
+      <text x="1840" y="1045" text-anchor="end" font-size="15" fill="#666666">
+        Andrew Yen ｜ 1 / 6
+      </text>
+    </svg>
+  </div>
+
+  <div class="slide-controls">
+    <span class="label">Export</span>
+    <button class="primary" onclick="exportSvg(1)">SVG</button>
+    <button onclick="exportPng(1, 1920)">PNG 1920</button>
+    <button onclick="exportPng(1, 3840)">PNG @2x</button>
+    <button onclick="toggleFullscreen(1)">▶ Fullscreen</button>
+  </div>
+
+</section>
+
+
+<!-- ====================================================================
+     SLIDE 2 — INSIGHT
+     ==================================================================== -->
+<section id="slide-2" class="slide-section">
+  <div class="slide-frame" data-slide="2">
+    <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"
+         font-family='-apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif'>
+
+      <rect width="1920" height="1080" fill="#1A1A1A"/>
+
+      <!-- Title -->
+      <text x="80" y="120" font-size="58" font-weight="700" fill="#FF8C42">
+        PM 角色正在典範轉移
+      </text>
+      <text x="80" y="170" font-size="26" fill="#999999">
+        三年前的 PM 跟現在的 PM，已經不是同一種職業
+      </text>
+      <line x1="80" y1="200" x2="1840" y2="200" stroke="#2a2a2a" stroke-width="1"/>
+
+      <!-- Three columns: 從 X → 到 Y -->
+      <!-- Column widths: 480, gaps: 80
+           x positions: 100, 660, 1220, end at 1700
+           Wait: 3 columns × 480 = 1440, gaps 2 × 80 = 160, total = 1600
+           start x = (1920 - 1600) / 2 = 160 -->
+
+      <!-- Helper: column centers at 400, 960, 1520 -->
+
+      <!-- Column 1 -->
+      <g id="trans-1">
+        <text x="400" y="310" text-anchor="middle" font-size="20" font-style="italic"
+              fill="#777" letter-spacing="0.1em">FROM</text>
+        <text x="400" y="380" text-anchor="middle" font-size="36" fill="#bbbbbb">
+          需求收斂者
+        </text>
+
+        <!-- arrow down -->
+        <g transform="translate(400 460)">
+          <line x1="0" y1="-30" x2="0" y2="50" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/>
+          <path d="M -10 35 L 0 50 L 10 35" stroke="#FF8C42" stroke-width="3" fill="none"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <text x="400" y="600" text-anchor="middle" font-size="20" font-style="italic"
+              fill="#FF8C42" letter-spacing="0.1em">TO</text>
+        <text x="400" y="670" text-anchor="middle" font-size="42" font-weight="700" fill="#FF8C42">
+          產品設計者
+        </text>
+
+        <text x="400" y="760" text-anchor="middle" font-size="20" fill="#999">
+          PRD → Prototype
+        </text>
+        <text x="400" y="790" text-anchor="middle" font-size="20" fill="#999">
+          能力下沉到 PM
+        </text>
+      </g>
+
+      <!-- Column 2 -->
+      <g id="trans-2">
+        <text x="960" y="310" text-anchor="middle" font-size="20" font-style="italic"
+              fill="#777" letter-spacing="0.1em">FROM</text>
+        <text x="960" y="380" text-anchor="middle" font-size="36" fill="#bbbbbb">
+          跨部門協調者
+        </text>
+
+        <g transform="translate(960 460)">
+          <line x1="0" y1="-30" x2="0" y2="50" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/>
+          <path d="M -10 35 L 0 50 L 10 35" stroke="#FF8C42" stroke-width="3" fill="none"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <text x="960" y="600" text-anchor="middle" font-size="20" font-style="italic"
+              fill="#FF8C42" letter-spacing="0.1em">TO</text>
+        <text x="960" y="670" text-anchor="middle" font-size="42" font-weight="700" fill="#FF8C42">
+          Agent 架構師
+        </text>
+
+        <text x="960" y="760" text-anchor="middle" font-size="20" fill="#999">
+          管理人力 →
+        </text>
+        <text x="960" y="790" text-anchor="middle" font-size="20" fill="#999">
+          設計工具調用
+        </text>
+      </g>
+
+      <!-- Column 3 -->
+      <g id="trans-3">
+        <text x="1520" y="310" text-anchor="middle" font-size="20" font-style="italic"
+              fill="#777" letter-spacing="0.1em">FROM</text>
+        <text x="1520" y="380" text-anchor="middle" font-size="36" fill="#bbbbbb">
+          商業翻譯者
+        </text>
+
+        <g transform="translate(1520 460)">
+          <line x1="0" y1="-30" x2="0" y2="50" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/>
+          <path d="M -10 35 L 0 50 L 10 35" stroke="#FF8C42" stroke-width="3" fill="none"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <text x="1520" y="600" text-anchor="middle" font-size="20" font-style="italic"
+              fill="#FF8C42" letter-spacing="0.1em">TO</text>
+        <text x="1520" y="670" text-anchor="middle" font-size="38" font-weight="700" fill="#FF8C42">
+          雙棲翻譯者
+        </text>
+
+        <text x="1520" y="760" text-anchor="middle" font-size="20" fill="#999">
+          懂工程師
+        </text>
+        <text x="1520" y="790" text-anchor="middle" font-size="20" fill="#999">
+          也要懂模型
+        </text>
+      </g>
+
+      <!-- Vertical dividers between columns -->
+      <line x1="680" y1="280" x2="680" y2="820" stroke="#262626" stroke-width="1"/>
+      <line x1="1240" y1="280" x2="1240" y2="820" stroke="#262626" stroke-width="1"/>
+
+      <!-- Bottom caption -->
+      <line x1="80" y1="900" x2="1840" y2="900" stroke="#2a2a2a" stroke-width="1"/>
+      <text x="960" y="965" text-anchor="middle" font-size="22" font-style="italic" fill="#FF8C42">
+        product sense　/　product taste　/　product builder
+      </text>
+      <text x="960" y="1000" text-anchor="middle" font-size="18" fill="#888">
+        — 這些詞彙的爆發不是巧合
+      </text>
+
+      <!-- Page number -->
+      <text x="1840" y="1045" text-anchor="end" font-size="15" fill="#666666">
+        Andrew Yen ｜ 2 / 6
+      </text>
+    </svg>
+  </div>
+
+  <div class="slide-controls">
+    <span class="label">Export</span>
+    <button class="primary" onclick="exportSvg(2)">SVG</button>
+    <button onclick="exportPng(2, 1920)">PNG 1920</button>
+    <button onclick="exportPng(2, 3840)">PNG @2x</button>
+    <button onclick="toggleFullscreen(2)">▶ Fullscreen</button>
+  </div>
+
+</section>
+
+
+<!-- ====================================================================
+     SLIDE 3 — EVIDENCE (6 Domain Topology)
+     ==================================================================== -->
+<section id="slide-3" class="slide-section">
+  <div class="slide-frame" data-slide="3">
+    <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"
+         font-family='-apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif'>
+
+      <rect width="1920" height="1080" fill="#1A1A1A"/>
+      <rect x="80" y="0" width="2" height="1080" fill="#1f1f1f"/>
+      <rect x="1838" y="0" width="2" height="1080" fill="#1f1f1f"/>
+
+      <text x="80" y="120" font-size="58" font-weight="700" fill="#FF8C42">
+        我把 PM 工作 agent 化 — 一年的個人實驗
+      </text>
+      <text x="80" y="170" font-size="26" fill="#999999">
+        這不是 demo，這是我每天在用的系統
+      </text>
+      <line x1="80" y1="200" x2="1840" y2="200" stroke="#2a2a2a" stroke-width="1"/>
+
+      <!-- Orchestrator -->
+      <g>
+        <rect x="660" y="260" width="600" height="110" rx="10"
+              fill="#242424" stroke="#FF8C42" stroke-width="2.5"/>
+        <text x="960" y="305" text-anchor="middle" font-size="34" font-weight="700"
+              fill="#F5F5F5" font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+          pm-domain-explorer
+        </text>
+        <text x="960" y="345" text-anchor="middle" font-size="20" fill="#999999">
+          orchestrator · multi-agent · scheduled audit
+        </text>
+      </g>
+
+      <!-- Connecting curves -->
+      <g stroke="#FF8C42" stroke-width="2" fill="none" opacity="0.55">
+        <path d="M 960 370 Q 960 450 205 530"/>
+        <path d="M 960 370 Q 960 450 507 530"/>
+        <path d="M 960 370 Q 960 450 809 530"/>
+        <path d="M 960 370 Q 960 450 1111 530"/>
+        <path d="M 960 370 Q 960 450 1413 530"/>
+        <path d="M 960 370 Q 960 450 1715 530"/>
+      </g>
+
+      <!-- Domain 01 -->
+      <g>
+        <rect x="80" y="530" width="250" height="210" rx="10" fill="#242424" stroke="#3a3a3a" stroke-width="1.5"/>
+        <text x="205" y="590" text-anchor="middle" font-size="44" font-weight="700"
+              fill="#FF8C42" font-family='ui-monospace, "SF Mono", Menlo, monospace'>01</text>
+        <text x="205" y="650" text-anchor="middle" font-size="26" font-weight="700" fill="#F5F5F5">廣告生態系</text>
+        <text x="205" y="705" text-anchor="middle" font-size="20" font-weight="500" fill="#FF8C42" opacity="0.8">19 節點</text>
+      </g>
+
+      <!-- Domain 02 -->
+      <g>
+        <rect x="382" y="530" width="250" height="210" rx="10" fill="#242424" stroke="#3a3a3a" stroke-width="1.5"/>
+        <text x="507" y="590" text-anchor="middle" font-size="44" font-weight="700"
+              fill="#FF8C42" font-family='ui-monospace, "SF Mono", Menlo, monospace'>02</text>
+        <text x="507" y="650" text-anchor="middle" font-size="26" font-weight="700" fill="#F5F5F5">技術架構</text>
+        <text x="507" y="705" text-anchor="middle" font-size="20" font-weight="500" fill="#FF8C42" opacity="0.8">17 節點</text>
+      </g>
+
+      <!-- Domain 03 -->
+      <g>
+        <rect x="684" y="530" width="250" height="210" rx="10" fill="#242424" stroke="#3a3a3a" stroke-width="1.5"/>
+        <text x="809" y="590" text-anchor="middle" font-size="44" font-weight="700"
+              fill="#FF8C42" font-family='ui-monospace, "SF Mono", Menlo, monospace'>03</text>
+        <text x="809" y="650" text-anchor="middle" font-size="26" font-weight="700" fill="#F5F5F5">數據分析</text>
+        <text x="809" y="705" text-anchor="middle" font-size="20" font-weight="500" fill="#FF8C42" opacity="0.8">16 節點</text>
+      </g>
+
+      <!-- Domain 04 -->
+      <g>
+        <rect x="986" y="530" width="250" height="210" rx="10" fill="#242424" stroke="#3a3a3a" stroke-width="1.5"/>
+        <text x="1111" y="590" text-anchor="middle" font-size="44" font-weight="700"
+              fill="#FF8C42" font-family='ui-monospace, "SF Mono", Menlo, monospace'>04</text>
+        <text x="1111" y="650" text-anchor="middle" font-size="26" font-weight="700" fill="#F5F5F5">PM 方法論</text>
+        <text x="1111" y="705" text-anchor="middle" font-size="20" font-weight="500" fill="#FF8C42" opacity="0.8">9 節點</text>
+      </g>
+
+      <!-- Domain 05 -->
+      <g>
+        <rect x="1288" y="530" width="250" height="210" rx="10" fill="#242424" stroke="#3a3a3a" stroke-width="1.5"/>
+        <text x="1413" y="590" text-anchor="middle" font-size="44" font-weight="700"
+              fill="#FF8C42" font-family='ui-monospace, "SF Mono", Menlo, monospace'>05</text>
+        <text x="1413" y="650" text-anchor="middle" font-size="26" font-weight="700" fill="#F5F5F5">商務營運</text>
+        <text x="1413" y="705" text-anchor="middle" font-size="20" font-weight="500" fill="#FF8C42" opacity="0.8">8 節點</text>
+      </g>
+
+      <!-- Domain 06 -->
+      <g>
+        <rect x="1590" y="530" width="250" height="210" rx="10" fill="#242424" stroke="#3a3a3a" stroke-width="1.5"/>
+        <text x="1715" y="590" text-anchor="middle" font-size="44" font-weight="700"
+              fill="#FF8C42" font-family='ui-monospace, "SF Mono", Menlo, monospace'>06</text>
+        <text x="1715" y="650" text-anchor="middle" font-size="26" font-weight="700" fill="#F5F5F5">組織治理</text>
+        <text x="1715" y="705" text-anchor="middle" font-size="20" font-weight="500" fill="#FF8C42" opacity="0.8">5 節點</text>
+      </g>
+
+      <text x="960" y="785" text-anchor="middle" font-size="18" font-style="italic"
+            fill="#777777" letter-spacing="0.02em">
+        依賴：02 → 支撐 → 01　·　05 → 約束 → 01　·　04 ⇄ 06
+      </text>
+
+      <line x1="80" y1="820" x2="1840" y2="820" stroke="#2a2a2a" stroke-width="1"/>
+      <line x1="960" y1="845" x2="960" y2="980" stroke="#2a2a2a" stroke-width="1"/>
+
+      <g>
+        <text x="200" y="880" font-size="14" font-weight="600" fill="#FF8C42" letter-spacing="0.15em">
+          OUTPUT
+        </text>
+        <text x="200" y="920" font-size="26" fill="#F5F5F5">
+          <tspan font-weight="700" fill="#FF8C42">248</tspan> 個 KB 節點
+        </text>
+        <text x="200" y="955" font-size="26" fill="#F5F5F5">
+          <tspan font-weight="700" fill="#FF8C42">30</tspan> 場會議結構化
+        </text>
+        <text x="200" y="990" font-size="22" fill="#999999" font-style="italic">
+          觸發詞自動路由 · weekly audit
+        </text>
+      </g>
+
+      <g>
+        <text x="1040" y="880" font-size="14" font-weight="600" fill="#FF8C42" letter-spacing="0.15em">
+          ARCHITECTURE
+        </text>
+        <text x="1040" y="920" font-size="26" fill="#F5F5F5">
+          <tspan font-weight="700" fill="#FF8C42">9</tspan> 個 active SKILL.md
+        </text>
+        <text x="1040" y="955" font-size="26" fill="#F5F5F5">
+          <tspan font-weight="700" fill="#FF8C42">6</tspan> 種 work mode
+        </text>
+        <text x="1040" y="990" font-size="22" fill="#999999" font-style="italic">
+          multi-agent orchestrator · SQLite
+        </text>
+      </g>
+
+      <a href="https://github.com/jk831224/enterprise-tomb-raider" target="_blank" rel="noopener">
+        <text x="80" y="1045" font-size="18" font-style="italic" fill="#FF8C42" text-decoration="underline">
+          Side project: enterprise-tomb-raider — 同一套 Context Engineering 架構（下一張展示） →
+        </text>
+      </a>
+      <text x="1840" y="1045" text-anchor="end" font-size="15" fill="#666666">
+        Andrew Yen ｜ 3 / 6
+      </text>
+    </svg>
+  </div>
+
+  <div class="slide-controls">
+    <span class="label">Export</span>
+    <button class="primary" onclick="exportSvg(3)">SVG</button>
+    <button onclick="exportPng(3, 1920)">PNG 1920</button>
+    <button onclick="exportPng(3, 3840)">PNG @2x</button>
+    <button onclick="toggleFullscreen(3)">▶ Fullscreen</button>
+  </div>
+
+</section>
+
+
+<!-- ====================================================================
+     SLIDE 4 — ARCHITECTURE
+     ==================================================================== -->
+<section id="slide-4" class="slide-section">
+  <div class="slide-frame" data-slide="4">
+    <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"
+         font-family='-apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif'>
+
+      <rect width="1920" height="1080" fill="#1A1A1A"/>
+
+      <!-- Title -->
+      <text x="80" y="120" font-size="54" font-weight="700" fill="#FF8C42">
+        設計判斷比實作能力重要 — 這是我的活證據
+      </text>
+      <text x="80" y="170" font-size="26" fill="#999999">
+        把第 3 張的設計搬到另一個 use case 上
+      </text>
+      <line x1="80" y1="200" x2="1840" y2="200" stroke="#2a2a2a" stroke-width="1"/>
+
+      <!-- ===== UPPER HALF: Architecture Diagram ===== -->
+      <!-- Project name -->
+      <text x="80" y="260" font-size="28" font-weight="700" fill="#F5F5F5"
+            font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+        Enterprise Tomb Raider
+      </text>
+      <text x="80" y="290" font-size="18" font-style="italic" fill="#FF8C42">
+        企業祖墳探勘器 · Context Engineering reference implementation · 不寫一行程式
+      </text>
+
+      <!-- Three top-row boxes: Skill / Agent / References -->
+      <!-- Box width 340, gap 60, total 3*340+2*60 = 1140, start x = 390 -->
+      <!-- Actually let me center them differently
+           Box width 320, gap 80
+           total = 3*320 + 2*80 = 1120
+           start = (1920 - 1120)/2 = 400 -->
+      <!-- positions: 400, 800, 1200 -->
+
+      <!-- y=350, h=140 for top row -->
+      <g id="layer-skill">
+        <rect x="400" y="350" width="320" height="140" rx="10"
+              fill="#242424" stroke="#3a3a3a" stroke-width="2"/>
+        <text x="560" y="395" text-anchor="middle" font-size="26" font-weight="700" fill="#F5F5F5">
+          Skill
+        </text>
+        <text x="560" y="430" text-anchor="middle" font-size="18" fill="#bbbbbb">
+          釐清需求
+        </text>
+        <text x="560" y="462" text-anchor="middle" font-size="14" fill="#888" font-style="italic">
+          人機介面層
+        </text>
+      </g>
+
+      <g id="layer-agent">
+        <rect x="800" y="350" width="320" height="140" rx="10"
+              fill="#242424" stroke="#3a3a3a" stroke-width="2"/>
+        <text x="960" y="395" text-anchor="middle" font-size="26" font-weight="700" fill="#F5F5F5">
+          Agent
+        </text>
+        <text x="960" y="430" text-anchor="middle" font-size="18" fill="#bbbbbb">
+          自主研究
+        </text>
+        <text x="960" y="462" text-anchor="middle" font-size="14" fill="#888" font-style="italic">
+          執行層
+        </text>
+      </g>
+
+      <g id="layer-references">
+        <rect x="1200" y="350" width="320" height="140" rx="10"
+              fill="#242424" stroke="#3a3a3a" stroke-width="2"/>
+        <text x="1360" y="395" text-anchor="middle" font-size="26" font-weight="700" fill="#F5F5F5">
+          References
+        </text>
+        <text x="1360" y="430" text-anchor="middle" font-size="18" fill="#bbbbbb">
+          按需載入
+        </text>
+        <text x="1360" y="462" text-anchor="middle" font-size="14" fill="#888" font-style="italic">
+          知識層
+        </text>
+      </g>
+
+      <!-- Horizontal arrows between boxes -->
+      <g stroke="#FF8C42" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <path d="M 720 420 L 800 420"/>
+        <path d="M 790 412 L 800 420 L 790 428"/>
+
+        <path d="M 1120 420 L 1200 420"/>
+        <path d="M 1190 412 L 1200 420 L 1190 428"/>
+      </g>
+
+      <!-- Vertical arrows pointing UP from Rules to each top box (constraint relationship) -->
+      <g stroke="#FF8C42" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"
+         stroke-dasharray="6 5">
+        <path d="M 560 600 L 560 490"/>
+        <path d="M 552 500 L 560 490 L 568 500"/>
+
+        <path d="M 960 600 L 960 490"/>
+        <path d="M 952 500 L 960 490 L 968 500"/>
+
+        <path d="M 1360 600 L 1360 490"/>
+        <path d="M 1352 500 L 1360 490 L 1368 500"/>
+      </g>
+
+      <!-- Bottom box: Rules + Hook (wider, spans the three above) -->
+      <g id="layer-rules">
+        <rect x="400" y="600" width="1120" height="100" rx="10"
+              fill="#1f1f1f" stroke="#FF8C42" stroke-width="2.5"/>
+        <text x="960" y="640" text-anchor="middle" font-size="24" font-weight="700" fill="#FF8C42">
+          Rules + Hook
+        </text>
+        <text x="960" y="675" text-anchor="middle" font-size="18" fill="#dddddd" font-style="italic">
+          物理約束層 · 規範不夠就用約束
+        </text>
+      </g>
+
+      <!-- Divider between upper and lower halves -->
+      <line x1="80" y1="740" x2="1840" y2="740" stroke="#2a2a2a" stroke-width="1"/>
+
+      <!-- ===== LOWER HALF: Three Design Decisions ===== -->
+      <text x="80" y="785" font-size="14" font-weight="600" fill="#FF8C42" letter-spacing="0.15em">
+        三個關鍵設計決策
+      </text>
+
+      <!-- Three columns
+           Width 540, gap 60, total = 3*540 + 2*60 = 1740, start = 90
+           positions: 90, 690, 1290 -->
+
+      <g id="dec-1">
+        <text x="90" y="830" font-size="18" font-weight="700" fill="#FF8C42"
+              font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+          DECISION 01
+        </text>
+        <text x="90" y="870" font-size="26" font-weight="700" fill="#F5F5F5">
+          分層 vs 堆疊
+        </text>
+        <text x="90" y="920" font-size="18" fill="#bbbbbb">
+          入口 / 執行 / 知識三層
+        </text>
+        <text x="90" y="950" font-size="18" fill="#bbbbbb">
+          各有邊界
+        </text>
+        <text x="90" y="985" font-size="16" fill="#888" font-style="italic">
+          context 不互相污染
+        </text>
+      </g>
+
+      <g id="dec-2">
+        <text x="690" y="830" font-size="18" font-weight="700" fill="#FF8C42"
+              font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+          DECISION 02
+        </text>
+        <text x="690" y="870" font-size="26" font-weight="700" fill="#F5F5F5">
+          人機切割點
+        </text>
+        <text x="690" y="920" font-size="18" fill="#bbbbbb">
+          釐清留給人
+        </text>
+        <text x="690" y="950" font-size="18" fill="#bbbbbb">
+          迴圈交給 agent
+        </text>
+        <text x="690" y="985" font-size="16" fill="#888" font-style="italic">
+          機械工作不浪費人腦
+        </text>
+      </g>
+
+      <g id="dec-3">
+        <text x="1290" y="830" font-size="18" font-weight="700" fill="#FF8C42"
+              font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+          DECISION 03
+        </text>
+        <text x="1290" y="870" font-size="26" font-weight="700" fill="#F5F5F5">
+          規範 vs 約束
+        </text>
+        <text x="1290" y="920" font-size="18" fill="#bbbbbb">
+          自然語言 SOP 不夠
+        </text>
+        <text x="1290" y="950" font-size="18" fill="#bbbbbb">
+          就用 Hook 物理攔截
+        </text>
+        <text x="1290" y="985" font-size="16" fill="#888" font-style="italic">
+          demo 跟 production 的差別
+        </text>
+      </g>
+
+      <!-- Vertical dividers -->
+      <line x1="660" y1="800" x2="660" y2="1000" stroke="#262626" stroke-width="1"/>
+      <line x1="1260" y1="800" x2="1260" y2="1000" stroke="#262626" stroke-width="1"/>
+
+      <!-- Bottom caption + page number -->
+      <text x="80" y="1045" font-size="18" font-style="italic" fill="#FF8C42">
+        這三題是做 agent 系統的人都會面對的設計題
+      </text>
+      <text x="1840" y="1045" text-anchor="end" font-size="15" fill="#666666">
+        Andrew Yen ｜ 4 / 6
+      </text>
+    </svg>
+  </div>
+
+  <div class="slide-controls">
+    <span class="label">Export</span>
+    <button class="primary" onclick="exportSvg(4)">SVG</button>
+    <button onclick="exportPng(4, 1920)">PNG 1920</button>
+    <button onclick="exportPng(4, 3840)">PNG @2x</button>
+    <button onclick="toggleFullscreen(4)">▶ Fullscreen</button>
+  </div>
+
+</section>
+
+
+<!-- ====================================================================
+     SLIDE 5 — CONNECTION (個人版 vs 企業版)
+     ==================================================================== -->
+<section id="slide-5" class="slide-section">
+  <div class="slide-frame" data-slide="5">
+    <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"
+         font-family='-apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif'>
+
+      <rect width="1920" height="1080" fill="#1A1A1A"/>
+
+      <!-- Title -->
+      <text x="80" y="120" font-size="54" font-weight="700" fill="#FF8C42">
+        我已經把這條路走過個人版的全程
+      </text>
+      <text x="80" y="170" font-size="26" fill="#999999">
+        同樣的問題在企業版會以放大 100 倍的形態出現
+      </text>
+      <line x1="80" y1="200" x2="1840" y2="200" stroke="#2a2a2a" stroke-width="1"/>
+
+      <!-- Two columns
+           Left: x=120-920 (w=800)
+           Center divider: x=960
+           Right: x=1000-1800 (w=800)
+      -->
+
+      <!-- Column headers -->
+      <text x="520" y="260" text-anchor="middle" font-size="14" font-weight="600"
+            fill="#FF8C42" letter-spacing="0.15em">PERSONAL</text>
+      <text x="520" y="305" text-anchor="middle" font-size="32" font-weight="700" fill="#F5F5F5">
+        我的個人版
+      </text>
+      <text x="520" y="340" text-anchor="middle" font-size="18" fill="#888"
+            font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+        enterprise-tomb-raider
+      </text>
+
+      <text x="1400" y="260" text-anchor="middle" font-size="14" font-weight="600"
+            fill="#FF8C42" letter-spacing="0.15em">ENTERPRISE</text>
+      <text x="1400" y="305" text-anchor="middle" font-size="32" font-weight="700" fill="#F5F5F5">
+        商業 AI Agent
+      </text>
+      <text x="1400" y="340" text-anchor="middle" font-size="18" fill="#888"
+            font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+        B2B 客戶研究 / B2C 對象探勘
+      </text>
+
+      <!-- Vertical center divider -->
+      <line x1="960" y1="240" x2="960" y2="800" stroke="#3a3a3a" stroke-width="1.5"/>
+
+      <!-- Comparison rows
+           y positions: 410, 490, 570, 650, 730
+           Each row: label on left of value, e.g.
+             USER     我自己          |     USER     企業 SDR / KOL
+      -->
+
+      <!-- Row 1: USER -->
+      <g>
+        <text x="120" y="425" font-size="13" font-weight="600" fill="#FF8C42" letter-spacing="0.12em">USER</text>
+        <text x="520" y="465" text-anchor="middle" font-size="26" fill="#F5F5F5">我自己</text>
+      </g>
+      <g>
+        <text x="1000" y="425" font-size="13" font-weight="600" fill="#FF8C42" letter-spacing="0.12em">USER</text>
+        <text x="1400" y="465" text-anchor="middle" font-size="26" fill="#F5F5F5">業務 / 行銷 / 研究員</text>
+      </g>
+      <line x1="120" y1="490" x2="920" y2="490" stroke="#262626" stroke-width="1"/>
+      <line x1="1000" y1="490" x2="1800" y2="490" stroke="#262626" stroke-width="1"/>
+
+      <!-- Row 2: 輸入 -->
+      <g>
+        <text x="120" y="515" font-size="13" font-weight="600" fill="#FF8C42" letter-spacing="0.12em">輸入</text>
+        <text x="520" y="555" text-anchor="middle" font-size="26" fill="#F5F5F5">雇主研究需求</text>
+      </g>
+      <g>
+        <text x="1000" y="515" font-size="13" font-weight="600" fill="#FF8C42" letter-spacing="0.12em">輸入</text>
+        <text x="1400" y="555" text-anchor="middle" font-size="26" fill="#F5F5F5">未知對象研究需求</text>
+      </g>
+      <line x1="120" y1="580" x2="920" y2="580" stroke="#262626" stroke-width="1"/>
+      <line x1="1000" y1="580" x2="1800" y2="580" stroke="#262626" stroke-width="1"/>
+
+      <!-- Row 3: ENGINE -->
+      <g>
+        <text x="120" y="605" font-size="13" font-weight="600" fill="#FF8C42" letter-spacing="0.12em">ENGINE</text>
+        <text x="520" y="645" text-anchor="middle" font-size="22" fill="#F5F5F5"
+              font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+          Claude Agent Stack
+        </text>
+      </g>
+      <g>
+        <text x="1000" y="605" font-size="13" font-weight="600" fill="#FF8C42" letter-spacing="0.12em">ENGINE</text>
+        <text x="1400" y="645" text-anchor="middle" font-size="22" fill="#F5F5F5"
+              font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+          Multi-agent stack
+        </text>
+      </g>
+      <line x1="120" y1="670" x2="920" y2="670" stroke="#262626" stroke-width="1"/>
+      <line x1="1000" y1="670" x2="1800" y2="670" stroke="#262626" stroke-width="1"/>
+
+      <!-- Row 4: 輸出 -->
+      <g>
+        <text x="120" y="695" font-size="13" font-weight="600" fill="#FF8C42" letter-spacing="0.12em">輸出</text>
+        <text x="520" y="735" text-anchor="middle" font-size="22" fill="#F5F5F5">decision-brief</text>
+        <text x="520" y="765" text-anchor="middle" font-size="16" fill="#888" font-style="italic">3 輪 supplement</text>
+      </g>
+      <g>
+        <text x="1000" y="695" font-size="13" font-weight="600" fill="#FF8C42" letter-spacing="0.12em">輸出</text>
+        <text x="1400" y="735" text-anchor="middle" font-size="22" fill="#F5F5F5">decision-grade intel + 行動建議</text>
+        <text x="1400" y="765" text-anchor="middle" font-size="16" fill="#888" font-style="italic">給商業判斷使用</text>
+      </g>
+
+      <!-- Bottom thesis box -->
+      <line x1="80" y1="820" x2="1840" y2="820" stroke="#FF8C42" stroke-width="1.5" opacity="0.6"/>
+
+      <text x="960" y="875" text-anchor="middle" font-size="22" fill="#dddddd">
+        商業 AI Agent 是「<tspan fill="#FF8C42" font-weight="700">讓專業工作者不用花一週研究未知對象</tspan>」
+      </text>
+      <text x="960" y="915" text-anchor="middle" font-size="22" fill="#dddddd">
+        我的 tomb-raider 是「<tspan fill="#FF8C42" font-weight="700">讓我不用花一週研究雇主</tspan>」
+      </text>
+      <text x="960" y="965" text-anchor="middle" font-size="24" font-weight="700" fill="#F5F5F5">
+        本質都是「結構化未知對象 → 出 decision-grade 報告」
+      </text>
+
+      <!-- Bottom caption -->
+      <text x="80" y="1045" font-size="18" font-style="italic" fill="#FF8C42">
+        我已經親自驗證這個 use case 的 PMF — 我自己就是 user
+      </text>
+      <text x="1840" y="1045" text-anchor="end" font-size="15" fill="#666666">
+        Andrew Yen ｜ 5 / 6
+      </text>
+    </svg>
+  </div>
+
+  <div class="slide-controls">
+    <span class="label">Export</span>
+    <button class="primary" onclick="exportSvg(5)">SVG</button>
+    <button onclick="exportPng(5, 1920)">PNG 1920</button>
+    <button onclick="exportPng(5, 3840)">PNG @2x</button>
+    <button onclick="toggleFullscreen(5)">▶ Fullscreen</button>
+  </div>
+
+</section>
+
+
+<!-- ====================================================================
+     SLIDE 6 — CONTACT
+     ==================================================================== -->
+<section id="slide-6" class="slide-section">
+  <div class="slide-frame" data-slide="6">
+    <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"
+         font-family='-apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif'>
+
+      <rect width="1920" height="1080" fill="#1A1A1A"/>
+
+      <!-- Title -->
+      <text x="80" y="120" font-size="58" font-weight="700" fill="#FF8C42">
+        想聊聊？ / Get in touch
+      </text>
+      <text x="80" y="170" font-size="24" fill="#999999">
+        如果你正在做 agent 系統、agent SaaS、或跨域 PM 工作 — 歡迎來信
+      </text>
+      <line x1="80" y1="200" x2="1840" y2="200" stroke="#2a2a2a" stroke-width="1"/>
+
+      <!-- Three contact cards
+           y=290, h=380
+           Card width 480, gap 80, total = 3*480 + 2*80 = 1600, start = 160
+           x positions: 160, 720, 1280
+           card center x: 400, 960, 1520
+      -->
+
+      <!-- Card 1: EMAIL -->
+      <a href="mailto:jk831224@gmail.com" class="contact-card">
+        <g>
+          <rect x="160" y="290" width="480" height="380" rx="12"
+                fill="#1f1f1f" stroke="#3a3a3a" stroke-width="1.5"/>
+          <text x="400" y="345" text-anchor="middle" font-size="14" font-weight="600"
+                fill="#FF8C42" letter-spacing="0.2em">EMAIL</text>
+          <line x1="370" y1="365" x2="430" y2="365" stroke="#FF8C42" stroke-width="2"/>
+          <text x="400" y="445" text-anchor="middle" font-size="36" font-weight="700"
+                fill="#F5F5F5" font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+            jk831224
+          </text>
+          <text x="400" y="490" text-anchor="middle" font-size="32" fill="#bbbbbb"
+                font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+            @gmail.com
+          </text>
+          <text x="400" y="570" text-anchor="middle" font-size="18"
+                fill="#888" font-style="italic">直接寫信給我，最直接</text>
+          <text x="400" y="640" text-anchor="middle" font-size="14" fill="#FF8C42"
+                font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+            ↗ mailto:
+          </text>
+        </g>
+      </a>
+
+      <!-- Card 2: GITHUB -->
+      <a href="https://github.com/jk831224" target="_blank" rel="noopener" class="contact-card">
+        <g>
+          <rect x="720" y="290" width="480" height="380" rx="12"
+                fill="#1f1f1f" stroke="#3a3a3a" stroke-width="1.5"/>
+          <text x="960" y="345" text-anchor="middle" font-size="14" font-weight="600"
+                fill="#FF8C42" letter-spacing="0.2em">GITHUB</text>
+          <line x1="930" y1="365" x2="990" y2="365" stroke="#FF8C42" stroke-width="2"/>
+          <text x="960" y="445" text-anchor="middle" font-size="36" font-weight="700"
+                fill="#F5F5F5" font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+            jk831224
+          </text>
+          <text x="960" y="490" text-anchor="middle" font-size="22" fill="#bbbbbb">
+            30+ public repos
+          </text>
+          <text x="960" y="570" text-anchor="middle" font-size="18"
+                fill="#888" font-style="italic">看我這幾年寫的 skill / agent 系統</text>
+          <text x="960" y="640" text-anchor="middle" font-size="14" fill="#FF8C42"
+                font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+            ↗ github.com/jk831224
+          </text>
+        </g>
+      </a>
+
+      <!-- Card 3: LINKEDIN -->
+      <a href="https://www.linkedin.com/in/shihchiehyen" target="_blank" rel="noopener" class="contact-card">
+        <g>
+          <rect x="1280" y="290" width="480" height="380" rx="12"
+                fill="#1f1f1f" stroke="#3a3a3a" stroke-width="1.5"/>
+          <text x="1520" y="345" text-anchor="middle" font-size="14" font-weight="600"
+                fill="#FF8C42" letter-spacing="0.2em">LINKEDIN</text>
+          <line x1="1490" y1="365" x2="1550" y2="365" stroke="#FF8C42" stroke-width="2"/>
+          <text x="1520" y="445" text-anchor="middle" font-size="32" font-weight="700"
+                fill="#F5F5F5" font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+            shihchiehyen
+          </text>
+          <text x="1520" y="490" text-anchor="middle" font-size="22" fill="#bbbbbb">
+            Andrew Yen · 顏士傑
+          </text>
+          <text x="1520" y="570" text-anchor="middle" font-size="18"
+                fill="#888" font-style="italic">完整職涯歷程</text>
+          <text x="1520" y="640" text-anchor="middle" font-size="14" fill="#FF8C42"
+                font-family='ui-monospace, "SF Mono", Menlo, monospace'>
+            ↗ linkedin.com/in/shihchiehyen
+          </text>
+        </g>
+      </a>
+
+      <!-- Bottom CTA -->
+      <line x1="80" y1="740" x2="1840" y2="740" stroke="#FF8C42" stroke-width="1.5" opacity="0.5"/>
+      <text x="960" y="820" text-anchor="middle" font-size="32" fill="#dddddd">
+        如果你正在做 <tspan fill="#FF8C42" font-weight="700">agent 系統 / agent SaaS</tspan>
+      </text>
+      <text x="960" y="880" text-anchor="middle" font-size="32" fill="#dddddd">
+        想找個 <tspan fill="#FF8C42" font-weight="700">跨域 PM</tspan> 聊聊 — 歡迎來信
+      </text>
+      <text x="960" y="970" text-anchor="middle" font-size="18" fill="#888" font-style="italic">
+        Currently exploring next chapter · open to full-time / consulting / 合作 opportunities
+      </text>
+
+      <!-- Page number -->
+      <text x="1840" y="1045" text-anchor="end" font-size="15" fill="#666666">
+        Andrew Yen ｜ 6 / 6
+      </text>
+    </svg>
+  </div>
+
+  <div class="slide-controls">
+    <span class="label">Export</span>
+    <button class="primary" onclick="exportSvg(6)">SVG</button>
+    <button onclick="exportPng(6, 1920)">PNG 1920</button>
+    <button onclick="exportPng(6, 3840)">PNG @2x</button>
+    <button onclick="toggleFullscreen(6)">▶ Fullscreen</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="deck-foot">
+  <strong>About this site</strong>
+  <ul>
+    <li>整個 deck 由 6 張 SVG 組成，原始碼在 <a href="https://github.com/jk831224/jk831224.github.io" style="color:#FF8C42">github.com/jk831224/jk831224.github.io</a></li>
+    <li>導航：<kbd>1</kbd>–<kbd>6</kbd> 跳到指定張 · <kbd>←</kbd>/<kbd>→</kbd> 切換 · <kbd>F</kbd> 切換全螢幕</li>
+    <li>每張可單獨 export <strong>SVG</strong>（向量、保留可編輯性）或 <strong>PNG</strong>（1920 / 3840 兩種解析度）</li>
+    <li>純靜態：HTML + 內嵌 SVG，無 framework / build process</li>
+    <li>Color tokens：背景 <code>#1A1A1A</code> · accent <code>#FF8C42</code> · 白文字 <code>#F5F5F5</code> · 灰副文 <code>#999999</code></li>
+  </ul>
+</footer>
+
+<script>
+  // ============== TAB SWITCHING ==============
+  const sections = document.querySelectorAll('.slide-section');
+  const tabs = document.querySelectorAll('#tabs button');
+  let currentSlide = 1;
+
+  function goTo(n) {
+    n = Math.max(1, Math.min(6, n));
+    currentSlide = n;
+    sections.forEach(s => s.classList.remove('active'));
+    tabs.forEach(t => t.classList.remove('active'));
+    document.getElementById(`slide-${n}`).classList.add('active');
+    document.querySelector(`#tabs button[data-go="${n}"]`).classList.add('active');
+    history.replaceState(null, '', `#slide-${n}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  tabs.forEach(t => t.addEventListener('click', () => goTo(parseInt(t.dataset.go))));
+
+  // ============== KEYBOARD ==============
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key >= '1' && e.key <= '6') { goTo(parseInt(e.key)); return; }
+    if (e.key === 'ArrowRight' || e.key === ' ') { goTo(currentSlide + 1); e.preventDefault(); return; }
+    if (e.key === 'ArrowLeft') { goTo(currentSlide - 1); return; }
+    if (e.key === 'f' || e.key === 'F') { toggleFullscreen(currentSlide); return; }
+    if (e.key === 'Escape') { exitFullscreen(); return; }
+  });
+
+  // ============== INITIAL HASH ==============
+  const hashMatch = location.hash.match(/^#slide-(\d)/);
+  if (hashMatch) goTo(parseInt(hashMatch[1]));
+
+  // ============== EXPORT FUNCTIONS ==============
+  function getSvg(slideId) {
+    return document.querySelector(`.slide-frame[data-slide="${slideId}"] svg`);
+  }
+
+  function exportSvg(slideId) {
+    const svg = getSvg(slideId);
+    const clone = svg.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    const blob = new Blob([clone.outerHTML], { type: 'image/svg+xml' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `andrew-slide-${slideId}.svg`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportPng(slideId, width) {
+    const svg = getSvg(slideId);
+    const clone = svg.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    const xml = new XMLSerializer().serializeToString(clone);
+    const svg64 = btoa(unescape(encodeURIComponent(xml)));
+    const img64 = 'data:image/svg+xml;base64,' + svg64;
+
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = width * (1080 / 1920);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#1A1A1A';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob(function(blob) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `andrew-slide-${slideId}-${width}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }, 'image/png');
+    };
+    img.src = img64;
+  }
+
+  // ============== FULLSCREEN ==============
+  function toggleFullscreen(slideId) {
+    const frame = document.querySelector(`.slide-frame[data-slide="${slideId}"]`);
+    if (!frame) return;
+    if (frame.classList.contains('fs')) { exitFullscreen(); }
+    else {
+      document.querySelectorAll('.slide-frame.fs').forEach(f => f.classList.remove('fs'));
+      frame.classList.add('fs');
+    }
+  }
+
+  function exitFullscreen() {
+    document.querySelectorAll('.slide-frame.fs').forEach(f => f.classList.remove('fs'));
+  }
+</script>
+
+</body>
+</html>
